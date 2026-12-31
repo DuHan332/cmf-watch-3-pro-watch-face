@@ -3,17 +3,16 @@
 
 Style:
   - True AMOLED matte black dial (#000000) with subtle architectural grid
-  - Authentic Kandinsky Bauhaus primary accents:
+  - Dotted minute track + Bauhaus hour batons + Kandinsky primary cardinal markers:
       12 o'clock: Red square (#E03C31)
-       3 o'clock: Yellow triangle (#F2C12E)
+       3 o'clock: Yellow triangle (#F2C12E) pointing into the 3h Weekday/Date window
        9 o'clock: Blue circle (#2563B8)
   - Iconic NOMOS / Bauhaus even-hour numerals (2 · 4 · 8 · 10) in a bespoke
     geometric Bauhaus / Max Bill vector typeface
-  - Upper-dial 24-hour digital clock (HH:MM) in Bauhaus geometric digits above
-    a subtle tri-color Bauhaus micro-bar
-  - Minimalist 3-hand analog layout (off-white Bauhaus batons + vermilion red sweep second)
-  - Clean bottom architectural Weekday + Day window
-  - Ultra-low-power outlined AMOLED AOD mode with mandatory 270x270 preview thumbnail
+  - Upper-dial 24-hour digital clock (HH:MM) above a tri-color Bauhaus micro-bar
+  - Tri-color Bauhaus hands: Blue hour baton, Yellow minute baton, Red sweep second
+  - 3 o'clock architectural Weekday + Day aperture
+  - Ultra-low-power tri-color outlined AMOLED AOD mode with mandatory 270x270 thumbnail
 """
 
 from __future__ import annotations
@@ -64,23 +63,22 @@ DIAL_INNER = (9, 9, 11, 255)
 GRID_LINE = (32, 32, 38, 255)
 GRID_FAINT = (22, 22, 27, 255)
 FRAME_FILL = (14, 14, 17, 255)
-FRAME_STROKE = (56, 56, 66, 255)
-TICK_MINOR = (108, 108, 118, 255)
+FRAME_STROKE = (58, 58, 68, 255)
+DOT_MINOR = (118, 118, 128, 255)
 CHALK = (244, 241, 234, 255)
 CHALK_MUTED = (200, 196, 188, 255)
 COLON_COLOR = (165, 162, 155, 255)
 
 BAUHAUS_RED = (224, 60, 49, 255)
 BAUHAUS_YELLOW = (242, 193, 46, 255)
-BAUHAUS_BLUE = (37, 99, 184, 255)
+BAUHAUS_BLUE = (46, 116, 214, 255)  # Vivid Bauhaus cobalt for crisp AMOLED contrast
 
-# AOD dimmed palette (low OPR for AMOLED)
+# AOD dimmed palette (low OPR for AMOLED, preserving tri-color Bauhaus DNA)
 AOD_TICK = (92, 92, 102, 255)
-AOD_HAND_STROKE = (184, 181, 174, 255)
 AOD_HAND_FILL = (14, 14, 18, 255)
-AOD_RED = (144, 42, 35, 255)
-AOD_YELLOW = (150, 122, 34, 255)
-AOD_BLUE = (34, 78, 142, 255)
+AOD_RED = (148, 44, 36, 255)
+AOD_YELLOW = (164, 134, 38, 255)
+AOD_BLUE = (52, 106, 186, 255)
 
 FONT_REGULAR = "/usr/share/fonts/truetype/freefont/FreeSans.ttf"
 
@@ -115,6 +113,21 @@ def _draw_thick_radial_tick(
         (x2 - px * hw, y2 - py * hw),
     ]
     draw.polygon(poly, fill=color)
+
+
+def _draw_radial_dot(
+    draw: ImageDraw.ImageDraw,
+    angle_deg: float,
+    radius: float,
+    dot_r: float,
+    color: tuple[int, int, int, int],
+) -> None:
+    """Draw a crisp circular dot at (radius, angle_deg)."""
+    rad = math.radians(angle_deg - 90.0)
+    x = _s(CX + radius * math.cos(rad))
+    y = _s(CY + radius * math.sin(rad))
+    r = _s(dot_r)
+    draw.ellipse((x - r, y - r, x + r, y + r), fill=color)
 
 
 def _draw_tracked_text(
@@ -169,20 +182,22 @@ def render_main_bg() -> Image.Image:
         width=max(1, int(_s(1.0))),
     )
 
-    # 60-minute perimeter track
+    # 60-minute perimeter track: circular dots for minutes, crisp batons for hours
     numbered_hours = {10, 20, 40, 50}  # 2, 4, 8, 10 o'clock
     for i in range(60):
         deg = i * 6.0
         if i in (0, 15, 30, 45):
             if i == 30:
-                _draw_thick_radial_tick(draw, deg, 204, 224, 3.4, CHALK)
+                # 6 o'clock elongated Bauhaus baton (matches 1, 5, 7, 11)
+                _draw_thick_radial_tick(draw, deg, 196, 224, 3.4, CHALK)
             continue
         if i in numbered_hours:
             _draw_thick_radial_tick(draw, deg, 209, 224, 2.8, CHALK)
         elif i % 5 == 0:
             _draw_thick_radial_tick(draw, deg, 196, 224, 3.2, CHALK)
         else:
-            _draw_thick_radial_tick(draw, deg, 215, 224, 1.5, TICK_MINOR)
+            # Minimalist circular minute dots
+            _draw_radial_dot(draw, deg, 218.5, 1.85, DOT_MINOR)
 
     # --- Kandinsky Bauhaus Cardinal Geometric Markers (r = 213) ---
     # 12 o'clock: Bauhaus Red Square
@@ -193,7 +208,7 @@ def render_main_bg() -> Image.Image:
         fill=BAUHAUS_RED,
     )
 
-    # 3 o'clock: Bauhaus Yellow Equilateral Triangle (pointing inward toward center)
+    # 3 o'clock: Bauhaus Yellow Equilateral Triangle (pointing into the 3h date window)
     tri_cx = _s(CX + 213)
     tri_cy = _s(CY)
     tri_r = _s(9.0)
@@ -231,7 +246,6 @@ def render_main_bg() -> Image.Image:
         )
 
     # --- Upper-Dial 24h Digital Clock Colon + Primary Color Micro-Bar ---
-    # Digital hour (x=195..227) : minute (x=239..271), vertically centered at y=118
     colon_r = _s(1.65)
     for cy_dot in (113.5, 122.5):
         draw.ellipse(
@@ -239,7 +253,6 @@ def render_main_bg() -> Image.Image:
             fill=COLON_COLOR,
         )
 
-    # Three-color Bauhaus micro-bar beneath the 24h digital clock (width 60 px = 20*3)
     bar_y0, bar_y1 = _s(137.5), _s(140.1)
     seg_w = _s(20.0)
     bar_x0 = _s(CX) - seg_w * 1.5
@@ -247,16 +260,17 @@ def render_main_bg() -> Image.Image:
     draw.rectangle((bar_x0 + seg_w, bar_y0, bar_x0 + seg_w * 2, bar_y1), fill=BAUHAUS_YELLOW)
     draw.rectangle((bar_x0 + seg_w * 2, bar_y0, bar_x0 + seg_w * 3, bar_y1), fill=BAUHAUS_BLUE)
 
-    # --- Bottom Architectural Weekday + Day Aperture (centered at x=233, y=351) ---
+    # --- 3 O'clock Architectural Weekday + Day Aperture (centered vertically at y=233) ---
+    # Frame: x=308..418 (w=110), y=217..249 (h=32), divider at x=372
     draw.rounded_rectangle(
-        (_s(169), _s(334), _s(297), _s(368)),
+        (_s(308), _s(217), _s(418), _s(249)),
         radius=_s(3.5),
         fill=FRAME_FILL,
         outline=FRAME_STROKE,
         width=max(1, int(_s(1.3))),
     )
     draw.line(
-        (_s(246), _s(340), _s(246), _s(362)),
+        (_s(372), _s(223), _s(372), _s(243)),
         fill=FRAME_STROKE,
         width=max(1, int(_s(1.2))),
     )
@@ -303,97 +317,95 @@ def render_aod_bg() -> Image.Image:
 
 
 def render_hour_hand(*, aod: bool = False) -> tuple[Image.Image, int, int]:
-    """Render Bauhaus baton hour hand. Returns (img, pivot_x, pivot_y)."""
+    """Render Bauhaus Blue baton hour hand. Returns (img, pivot_x, pivot_y)."""
     w, h = 24, 158
     px, py = 12, 125
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
     cx = _s(px)
-    hw = _s(5.0)
+    hw = _s(5.2)
     y_tip = _s(3.0)
     y_tail = _s(h - 4.0)
 
     if aod:
+        # Solid dimmed Bauhaus Blue baton for clean AOD legibility
         draw.rounded_rectangle(
             (cx - hw, y_tip, cx + hw, y_tail),
-            radius=_s(1.6),
-            fill=AOD_HAND_FILL,
-            outline=AOD_HAND_STROKE,
-            width=max(1, int(_s(2.0))),
+            radius=_s(1.4),
+            fill=AOD_BLUE,
         )
-        hr = _s(7.2)
-        draw.ellipse(
-            (cx - hr, _s(py) - hr, cx + hr, _s(py) + hr),
-            fill=AOD_HAND_FILL,
-            outline=AOD_HAND_STROKE,
-            width=max(1, int(_s(2.0))),
-        )
+        gw = _s(1.3)
+        draw.rectangle((cx - gw, _s(46), cx + gw, _s(py - 12)), fill=(12, 20, 34, 255))
+        hr = _s(8.0)
+        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=AOD_BLUE)
     else:
         draw.rounded_rectangle(
             (cx - hw - _s(1.2), y_tip - _s(1.0), cx + hw + _s(1.2), y_tail + _s(1.0)),
             radius=_s(2.0),
-            fill=(0, 0, 0, 175),
+            fill=(0, 0, 0, 185),
         )
         draw.rounded_rectangle(
             (cx - hw, y_tip, cx + hw, y_tail),
             radius=_s(1.4),
-            fill=CHALK,
+            fill=BAUHAUS_BLUE,
         )
+        # Subtle dark architectural slot on inner shaft
         gw = _s(1.3)
-        draw.rectangle((cx - gw, _s(46), cx + gw, _s(py - 12)), fill=(28, 28, 34, 255))
+        draw.rectangle((cx - gw, _s(46), cx + gw, _s(py - 12)), fill=(16, 26, 44, 255))
         hr = _s(8.0)
-        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=CHALK)
+        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=BAUHAUS_BLUE)
 
     return img.resize((w, h), Image.Resampling.LANCZOS), px, py
 
 
 def render_minute_hand(*, aod: bool = False) -> tuple[Image.Image, int, int]:
-    """Render sleeker, longer Bauhaus baton minute hand. Returns (img, pivot_x, pivot_y)."""
+    """Render Bauhaus Yellow baton minute hand. Returns (img, pivot_x, pivot_y)."""
     w, h = 20, 218
     px, py = 10, 181
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
     cx = _s(px)
-    hw = _s(3.5)
+    hw = _s(3.6)
     y_tip = _s(2.0)
     y_tail = _s(h - 3.0)
 
     if aod:
+        # Solid dimmed Bauhaus Yellow baton + solid muted Red hub cap
         draw.rounded_rectangle(
-            (cx - hw, y_tip, cx + hw, y_tail),
-            radius=_s(1.4),
-            fill=AOD_HAND_FILL,
-            outline=AOD_HAND_STROKE,
-            width=max(1, int(_s(1.8))),
-        )
-        hr = _s(6.5)
-        draw.ellipse(
-            (cx - hr, _s(py) - hr, cx + hr, _s(py) + hr),
-            fill=BLACK,
-            outline=AOD_RED,
-            width=max(1, int(_s(2.2))),
-        )
-    else:
-        draw.rounded_rectangle(
-            (cx - hw - _s(1.2), y_tip - _s(1.0), cx + hw + _s(1.2), y_tail + _s(1.0)),
-            radius=_s(1.8),
-            fill=(0, 0, 0, 175),
+            (cx - hw - _s(1.0), y_tip - _s(0.8), cx + hw + _s(1.0), y_tail + _s(0.8)),
+            radius=_s(1.6),
+            fill=(0, 0, 0, 180),
         )
         draw.rounded_rectangle(
             (cx - hw, y_tip, cx + hw, y_tail),
             radius=_s(1.2),
-            fill=CHALK,
+            fill=AOD_YELLOW,
+        )
+        hr = _s(6.8)
+        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=AOD_RED)
+        pin = _s(2.2)
+        draw.ellipse((cx - pin, _s(py) - pin, cx + pin, _s(py) + pin), fill=BLACK)
+    else:
+        draw.rounded_rectangle(
+            (cx - hw - _s(1.2), y_tip - _s(1.0), cx + hw + _s(1.2), y_tail + _s(1.0)),
+            radius=_s(1.8),
+            fill=(0, 0, 0, 185),
+        )
+        draw.rounded_rectangle(
+            (cx - hw, y_tip, cx + hw, y_tail),
+            radius=_s(1.2),
+            fill=BAUHAUS_YELLOW,
         )
         hr = _s(7.0)
-        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=CHALK)
+        draw.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=BAUHAUS_YELLOW)
 
     return img.resize((w, h), Image.Resampling.LANCZOS), px, py
 
 
 def render_second_hand() -> tuple[Image.Image, int, int]:
-    """Render signature Bauhaus Vermilion Red sweep second hand with hub cap."""
+    """Render Bauhaus Vermilion Red sweep second hand with counterweight ring & hub cap."""
     w, h = 20, 252
     px, py = 10, 203
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
@@ -401,10 +413,10 @@ def render_second_hand() -> tuple[Image.Image, int, int]:
 
     cx = _s(px)
     needle_poly = [
-        (cx - _s(0.9), _s(3.0)),
-        (cx + _s(0.9), _s(3.0)),
-        (cx + _s(1.5), _s(py + 34.0)),
-        (cx - _s(1.5), _s(py + 34.0)),
+        (cx - _s(0.95), _s(3.0)),
+        (cx + _s(0.95), _s(3.0)),
+        (cx + _s(1.55), _s(py + 34.0)),
+        (cx - _s(1.55), _s(py + 34.0)),
     ]
     draw.polygon(needle_poly, fill=BAUHAUS_RED)
 
@@ -443,23 +455,23 @@ def render_clock_digit_sprites() -> list[Image.Image]:
 
 
 def render_weekday_sprites() -> list[Image.Image]:
-    """Render 7 weekday sprites (0=SUN..6=SAT) sized 60x22 for the left aperture."""
-    w, h = 60, 22
+    """Render 7 weekday sprites (0=SUN..6=SAT) sized 56x20 for the 3 o'clock aperture."""
+    w, h = 56, 20
     labels = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
-    font = _load_font(FONT_REGULAR, int(_s(15.5)))
+    font = _load_font(FONT_REGULAR, int(_s(14.5)))
     out: list[Image.Image] = []
     for lbl in labels:
         im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
         draw = ImageDraw.Draw(im)
         color = BAUHAUS_RED if lbl == "SUN" else CHALK_MUTED
-        _draw_tracked_text(draw, _s(w / 2.0), _s(h / 2.0), lbl, font, color, tracking=_s(1.6))
+        _draw_tracked_text(draw, _s(w / 2.0), _s(h / 2.0), lbl, font, color, tracking=_s(1.4))
         out.append(im.resize((w, h), Image.Resampling.LANCZOS))
     return out
 
 
 def render_day_digit_sprites() -> list[Image.Image]:
-    """Render 10 Bauhaus geometric day digits (0..9) sized 13x22 for the right aperture."""
-    w, h = 13, 22
+    """Render 10 Bauhaus geometric day digits (0..9) sized 13x20 for the 3 o'clock aperture."""
+    w, h = 13, 20
     out: list[Image.Image] = []
     for d in range(10):
         im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
@@ -469,7 +481,7 @@ def render_day_digit_sprites() -> list[Image.Image]:
             str(d),
             _s(w / 2.0),
             _s(h / 2.0),
-            cap_h=_s(16.0),
+            cap_h=_s(15.2),
             fill=CHALK,
             stroke_ratio=0.132,
         )
@@ -484,7 +496,6 @@ def build_bauhaus_project() -> Path:
         shutil.rmtree(assets_dir)
     assets_dir.mkdir(parents=True, exist_ok=True)
 
-    # Render all visual assets
     main_bg = render_main_bg()
     aod_bg = render_aod_bg()
     clock_digits = render_clock_digit_sprites()
@@ -621,14 +632,14 @@ def build_bauhaus_project() -> Path:
                         {"tag": TAG_FMT, "hex": "82"},
                     ],
                 },
-                # Weekday (left compartment of bottom frame: x=178, y=340)
+                # 3 o'clock Weekday (left compartment of 3h frame: x=312..368, y=223..243)
                 {
                     "tag": TAG_NUMBER,
                     "subs": [
                         {
                             "tag": TAG_STRUCT,
-                            "x": 178,
-                            "y": 340,
+                            "x": 312,
+                            "y": 223,
                             "meta": make_meta(0x18, 100000),
                             "refType": 0x61,
                             "images": list(range(weekday_start, weekday_start + 7)),
@@ -636,14 +647,14 @@ def build_bauhaus_project() -> Path:
                         {"tag": TAG_FMT, "hex": "81"},
                     ],
                 },
-                # Day of month (right compartment of bottom frame: x=259, y=340)
+                # 3 o'clock Day of month (right compartment of 3h frame: x=382..408, y=223..243)
                 {
                     "tag": TAG_NUMBER,
                     "subs": [
                         {
                             "tag": TAG_STRUCT,
-                            "x": 259,
-                            "y": 340,
+                            "x": 382,
+                            "y": 223,
                             "meta": make_meta(0x17, 100000),
                             "refType": 0x61,
                             "images": list(range(day_start, day_start + 10)),
@@ -651,7 +662,7 @@ def build_bauhaus_project() -> Path:
                         {"tag": TAG_FMT, "hex": "82"},
                     ],
                 },
-                # Hour hand (pivot centered at 233, 233)
+                # Hour hand (Bauhaus Blue, pivot centered at 233, 233)
                 {
                     "tag": TAG_HAND,
                     "subs": [
@@ -666,7 +677,7 @@ def build_bauhaus_project() -> Path:
                         {"tag": TAG_PIVOT, "flag": 1, "pivotX": h_px, "pivotY": h_py},
                     ],
                 },
-                # Minute hand (pivot centered at 233, 233)
+                # Minute hand (Bauhaus Yellow, pivot centered at 233, 233)
                 {
                     "tag": TAG_HAND,
                     "subs": [
@@ -681,7 +692,7 @@ def build_bauhaus_project() -> Path:
                         {"tag": TAG_PIVOT, "flag": 1, "pivotX": m_px, "pivotY": m_py},
                     ],
                 },
-                # Second hand (pivot centered at 233, 233)
+                # Second hand (Bauhaus Red, pivot centered at 233, 233)
                 {
                     "tag": TAG_HAND,
                     "subs": [

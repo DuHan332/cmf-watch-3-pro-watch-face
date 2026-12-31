@@ -100,8 +100,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 178,
-              "y": 340,
+              "x": 312,
+              "y": 223,
               "meta": "0000000000000000001800a08601",
               "refType": 97,
               "images": [
@@ -125,8 +125,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 259,
-              "y": 340,
+              "x": 382,
+              "y": 223,
               "meta": "0000000000000000001700a08601",
               "refType": 97,
               "images": [
@@ -470,56 +470,56 @@
       "index": 22,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/022_main_weekday_0.png"
     },
     {
       "index": 23,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/023_main_weekday_1.png"
     },
     {
       "index": 24,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/024_main_weekday_2.png"
     },
     {
       "index": 25,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/025_main_weekday_3.png"
     },
     {
       "index": 26,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/026_main_weekday_4.png"
     },
     {
       "index": 27,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/027_main_weekday_5.png"
     },
     {
       "index": 28,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 60,
-      "h": 22,
+      "w": 56,
+      "h": 20,
       "file": "assets/028_main_weekday_6.png"
     },
     {
@@ -527,7 +527,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/029_main_day_0.png"
     },
     {
@@ -535,7 +535,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/030_main_day_1.png"
     },
     {
@@ -543,7 +543,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/031_main_day_2.png"
     },
     {
@@ -551,7 +551,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/032_main_day_3.png"
     },
     {
@@ -559,7 +559,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/033_main_day_4.png"
     },
     {
@@ -567,7 +567,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/034_main_day_5.png"
     },
     {
@@ -575,7 +575,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/035_main_day_6.png"
     },
     {
@@ -583,7 +583,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/036_main_day_7.png"
     },
     {
@@ -591,7 +591,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/037_main_day_8.png"
     },
     {
@@ -599,7 +599,7 @@
       "cf": 5,
       "cfName": "RGB565+A8",
       "w": 13,
-      "h": 22,
+      "h": 20,
       "file": "assets/038_main_day_9.png"
     },
     {
