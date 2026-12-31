@@ -8,15 +8,12 @@
 
 ```text
 .
-├── cmfwf/                 # 解包 / 打包 / 校验 / 预览 Python 工具链
-├── templates/
-│   ├── GD.bin             # 归档的原始基准表盘模板（只读保留）
-│   └── GD/                # GD.bin 解包后的模板工程
-│       ├── face.json      # FMC 兼容节点树与资源清单
-│       ├── assets/        # 76 张按用途命名的可编辑 PNG 素材
-│       └── previews/      # 工具链渲染的主表盘 & AOD 预览图
-├── watchfaces/            # 基于模板新建的自定义表盘工程目录
-├── tests/                 # 字节级 round-trip、LZ4 规则与安全校验测试
+├── cmfwf/                     # 解包 / 打包 / 校验 / 预览 Python 工具链
+├── scripts/                   # 表盘程序化生成脚本（如 build_bauhaus.py / bauhaus_font.py）
+├── watchfaces/
+│   ├── GD/                    # 原始基准模板表盘（含 GD.bin、face.json、assets/、previews/）
+│   └── Bauhaus/               # 包豪斯风格表盘（含 Bauhaus.bin、face.json、assets/、previews/）
+├── tests/                     # 字节级 round-trip、LZ4 规则与安全校验测试
 └── pyproject.toml
 ```
 
@@ -38,7 +35,7 @@ pip install -e .
 
 ## 快速上手（基于 GD 模板开发新表盘）
 
-### 1. 从 `GD` 模板创建新工程
+### 1. 从 `watchfaces/GD` 创建新工程
 
 ```bash
 python3 -m cmfwf new MyDial
@@ -62,7 +59,7 @@ python3 -m cmfwf preview watchfaces/MyDial --circle --time 10:09:36 --battery 80
 ### 4. 重新打包为 `.bin` 并自动校验
 
 ```bash
-python3 -m cmfwf pack watchfaces/MyDial dist/MyDial.bin --auto-preview
+python3 -m cmfwf pack watchfaces/MyDial watchfaces/MyDial/MyDial.bin --auto-preview
 ```
 
 - `--auto-preview`：根据修改后的主表盘与 AOD 自动重新渲染并回写 `270×270` 缩略图资源（`0x28`）。
@@ -83,7 +80,7 @@ python3 -m cmfwf pack watchfaces/MyDial dist/MyDial.bin --auto-preview
 | `python3 -m cmfwf pack <proj_dir> <out.bin> [--auto-preview] [--no-validate]` | 重新打包并执行完整 Watch 3 Pro 安全校验 |
 | `python3 -m cmfwf verify <in.bin>` | 独立校验 `.bin` 的 CRC32、头尾一致性、LZ4 尾块合规性及内存/尺寸上限 |
 | `python3 -m cmfwf preview <bin或目录> [-o dir] [--time HH:MM:SS] [--circle]` | 渲染 `466×466` 主表盘与 AOD 预览图 |
-| `python3 -m cmfwf new <name> [--display-name NAME]` | 基于 `templates/GD` 脚手架创建新表盘工程 |
+| `python3 -m cmfwf new <name> [--display-name NAME]` | 基于 `watchfaces/GD` 脚手架创建新表盘工程 |
 
 ---
 

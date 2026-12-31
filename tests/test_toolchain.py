@@ -25,8 +25,9 @@ from cmfwf.validate import validate_bin, validate_face
 from cmfwf.wfdl import Resource, build_bin, pack_from_dir, parse_bin, unpack_to_dir
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-GD_BIN = REPO_ROOT / "templates" / "GD.bin"
-GD_DIR = REPO_ROOT / "templates" / "GD"
+GD_BIN = REPO_ROOT / "watchfaces" / "GD" / "GD.bin"
+GD_DIR = REPO_ROOT / "watchfaces" / "GD"
+BAUHAUS_BIN = REPO_ROOT / "watchfaces" / "Bauhaus" / "Bauhaus.bin"
 
 
 class TestToolchain(unittest.TestCase):
@@ -40,6 +41,11 @@ class TestToolchain(unittest.TestCase):
         report = validate_bin(GD_BIN.read_bytes(), device="watch_3_pro")
         self.assertTrue(report.ok, f"Unexpected errors: {report.errors}")
         self.assertEqual(report.resource_count, 76)
+        self.assertEqual(len(report.screen_budgets), 2)
+
+    def test_bauhaus_bin_validates_for_watch_3_pro(self) -> None:
+        report = validate_bin(BAUHAUS_BIN.read_bytes(), device="watch_3_pro")
+        self.assertTrue(report.ok, f"Unexpected errors: {report.errors}")
         self.assertEqual(len(report.screen_budgets), 2)
 
     def test_unpack_and_repack_pixel_lossless_round_trip(self) -> None:

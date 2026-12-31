@@ -191,11 +191,7 @@ def _cmd_new(args: argparse.Namespace) -> int:
         print(f"Target directory already exists: {out_dir}", file=sys.stderr)
         return 1
 
-    shutil.copytree(template_dir, out_dir)
-    # Remove template previews so user generates fresh ones for the new face
-    prev_dir = out_dir / "previews"
-    if prev_dir.exists():
-        shutil.rmtree(prev_dir)
+    shutil.copytree(template_dir, out_dir, ignore=shutil.ignore_patterns("*.bin", "previews"))
 
     face_json = out_dir / "face.json"
     doc = json.loads(face_json.read_text(encoding="utf-8"))
@@ -279,7 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_new = sub.add_parser("new", help="Create a new editable watch face project from the GD template")
     p_new.add_argument("name", help="Folder / watch face name (ASCII <= 15 chars recommended)")
     p_new.add_argument("--display-name", help="Optional display name inside face.json/header")
-    p_new.add_argument("--template", default="templates/GD", help="Source template dir (default templates/GD)")
+    p_new.add_argument("--template", default="watchfaces/GD", help="Source template dir (default watchfaces/GD)")
     p_new.add_argument("--out", help="Target directory (default watchfaces/<name>)")
     p_new.set_defaults(func=_cmd_new)
 
