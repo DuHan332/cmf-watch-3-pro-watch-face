@@ -44,8 +44,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -94,8 +94,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -144,8 +144,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -194,8 +194,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -244,8 +244,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -294,8 +294,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -344,8 +344,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -394,8 +394,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -444,8 +444,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -494,8 +494,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -544,8 +544,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -594,8 +594,8 @@
           "subs": [
             {
               "tag": 1,
-              "x": 187,
-              "y": 290,
+              "x": 179,
+              "y": 300,
               "meta": "00000000000000000017001f0000",
               "refType": 1,
               "images": [
@@ -640,23 +640,48 @@
           ]
         },
         {
-          "tag": 112,
+          "tag": 48,
           "subs": [
             {
               "tag": 1,
-              "x": 120,
-              "y": 187,
+              "x": 52,
+              "y": 176,
               "meta": "00000000000000000017001f0000",
-              "refType": 97,
+              "refType": 1,
               "images": [
-                30
+                60,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60
               ]
-            },
-            {
-              "tag": 5,
-              "flag": 1,
-              "pivotX": 8,
-              "pivotY": 46
             }
           ]
         },
@@ -665,40 +690,155 @@
           "subs": [
             {
               "tag": 1,
-              "x": 122,
-              "y": 201,
+              "x": 102,
+              "y": 195,
               "meta": "00000000000000000012003c0000",
               "refType": 97,
               "images": [
-                31
-              ]
-            },
-            {
-              "tag": 5,
-              "flag": 1,
-              "pivotX": 6,
-              "pivotY": 32
-            }
-          ]
-        },
-        {
-          "tag": 112,
-          "subs": [
-            {
-              "tag": 1,
-              "x": 331,
-              "y": 191,
-              "meta": "0000000000000000002400640000",
-              "refType": 97,
-              "images": [
-                32
+                61
               ]
             },
             {
               "tag": 5,
               "flag": 1,
               "pivotX": 7,
-              "pivotY": 42
+              "pivotY": 38
+            }
+          ]
+        },
+        {
+          "tag": 48,
+          "subs": [
+            {
+              "tag": 1,
+              "x": 305,
+              "y": 181,
+              "meta": "0000000000000000002400640000",
+              "refType": 1,
+              "images": [
+                62,
+                62,
+                62,
+                63,
+                63,
+                63,
+                63,
+                63,
+                64,
+                64,
+                64,
+                64,
+                64,
+                65,
+                65,
+                65,
+                65,
+                65,
+                66,
+                66,
+                66,
+                66,
+                66,
+                67,
+                67,
+                67,
+                67,
+                67,
+                68,
+                68,
+                68,
+                68,
+                68,
+                69,
+                69,
+                69,
+                69,
+                69,
+                70,
+                70,
+                70,
+                70,
+                70,
+                71,
+                71,
+                71,
+                71,
+                71,
+                72,
+                72,
+                72,
+                72,
+                72,
+                73,
+                73,
+                73,
+                73,
+                73,
+                74,
+                74,
+                74,
+                74,
+                74,
+                75,
+                75,
+                75,
+                75,
+                75,
+                76,
+                76,
+                76,
+                76,
+                76,
+                77,
+                77,
+                77,
+                77,
+                77,
+                78,
+                78,
+                78,
+                78,
+                78,
+                79,
+                79,
+                79,
+                79,
+                79,
+                80,
+                80,
+                80,
+                80,
+                80,
+                81,
+                81,
+                81,
+                81,
+                81,
+                62,
+                62,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "tag": 112,
+          "subs": [
+            {
+              "tag": 1,
+              "x": 220,
+              "y": 87,
+              "meta": "0000000000000000000a003c0000",
+              "refType": 97,
+              "images": [
+                82
+              ]
+            },
+            {
+              "tag": 5,
+              "flag": 1,
+              "pivotX": 13,
+              "pivotY": 146
             }
           ]
         },
@@ -708,18 +848,18 @@
             {
               "tag": 1,
               "x": 222,
-              "y": 111,
-              "meta": "0000000000000000000a003c0000",
+              "y": 29,
+              "meta": "0000000000000000000e003c0000",
               "refType": 97,
               "images": [
-                33
+                83
               ]
             },
             {
               "tag": 5,
               "flag": 1,
               "pivotX": 11,
-              "pivotY": 122
+              "pivotY": 204
             }
           ]
         },
@@ -728,40 +868,19 @@
           "subs": [
             {
               "tag": 1,
-              "x": 224,
-              "y": 61,
-              "meta": "0000000000000000000e003c0000",
-              "refType": 97,
-              "images": [
-                34
-              ]
-            },
-            {
-              "tag": 5,
-              "flag": 1,
-              "pivotX": 9,
-              "pivotY": 172
-            }
-          ]
-        },
-        {
-          "tag": 112,
-          "subs": [
-            {
-              "tag": 1,
-              "x": 223,
-              "y": 47,
+              "x": 222,
+              "y": 13,
               "meta": "00000000000000000012003c0000",
               "refType": 97,
               "images": [
-                35
+                84
               ]
             },
             {
               "tag": 5,
               "flag": 1,
-              "pivotX": 10,
-              "pivotY": 186
+              "pivotX": 11,
+              "pivotY": 220
             }
           ]
         }
@@ -778,7 +897,7 @@
               "prefix": "0000000000",
               "refType": 97,
               "images": [
-                36
+                85
               ]
             }
           ]
@@ -793,8 +912,29 @@
               "meta": "0000000000000000000000000000",
               "refType": 97,
               "images": [
-                37
+                86
               ]
+            }
+          ]
+        },
+        {
+          "tag": 112,
+          "subs": [
+            {
+              "tag": 1,
+              "x": 220,
+              "y": 87,
+              "meta": "0000000000000000000a003c0000",
+              "refType": 97,
+              "images": [
+                87
+              ]
+            },
+            {
+              "tag": 5,
+              "flag": 1,
+              "pivotX": 13,
+              "pivotY": 146
             }
           ]
         },
@@ -804,39 +944,18 @@
             {
               "tag": 1,
               "x": 222,
-              "y": 111,
-              "meta": "0000000000000000000a003c0000",
+              "y": 29,
+              "meta": "0000000000000000000e003c0000",
               "refType": 97,
               "images": [
-                38
+                88
               ]
             },
             {
               "tag": 5,
               "flag": 1,
               "pivotX": 11,
-              "pivotY": 122
-            }
-          ]
-        },
-        {
-          "tag": 112,
-          "subs": [
-            {
-              "tag": 1,
-              "x": 224,
-              "y": 61,
-              "meta": "0000000000000000000e003c0000",
-              "refType": 97,
-              "images": [
-                39
-              ]
-            },
-            {
-              "tag": 5,
-              "flag": 1,
-              "pivotX": 9,
-              "pivotY": 172
+              "pivotY": 204
             }
           ]
         }
@@ -864,305 +983,697 @@
       "index": 2,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/002_moon_phase_00.png"
     },
     {
       "index": 3,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/003_moon_phase_01.png"
     },
     {
       "index": 4,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/004_moon_phase_02.png"
     },
     {
       "index": 5,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/005_moon_phase_03.png"
     },
     {
       "index": 6,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/006_moon_phase_04.png"
     },
     {
       "index": 7,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/007_moon_phase_05.png"
     },
     {
       "index": 8,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/008_moon_phase_06.png"
     },
     {
       "index": 9,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/009_moon_phase_07.png"
     },
     {
       "index": 10,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/010_moon_phase_08.png"
     },
     {
       "index": 11,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/011_moon_phase_09.png"
     },
     {
       "index": 12,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/012_moon_phase_10.png"
     },
     {
       "index": 13,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/013_moon_phase_11.png"
     },
     {
       "index": 14,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/014_moon_phase_12.png"
     },
     {
       "index": 15,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/015_moon_phase_13.png"
     },
     {
       "index": 16,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/016_moon_phase_14.png"
     },
     {
       "index": 17,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/017_moon_phase_15.png"
     },
     {
       "index": 18,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/018_moon_phase_16.png"
     },
     {
       "index": 19,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/019_moon_phase_17.png"
     },
     {
       "index": 20,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/020_moon_phase_18.png"
     },
     {
       "index": 21,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/021_moon_phase_19.png"
     },
     {
       "index": 22,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/022_moon_phase_20.png"
     },
     {
       "index": 23,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/023_moon_phase_21.png"
     },
     {
       "index": 24,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/024_moon_phase_22.png"
     },
     {
       "index": 25,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/025_moon_phase_23.png"
     },
     {
       "index": 26,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/026_moon_phase_24.png"
     },
     {
       "index": 27,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/027_moon_phase_25.png"
     },
     {
       "index": 28,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/028_moon_phase_26.png"
     },
     {
       "index": 29,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 92,
-      "h": 92,
+      "w": 108,
+      "h": 108,
       "file": "assets/029_moon_phase_27.png"
     },
     {
       "index": 30,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 16,
-      "h": 56,
-      "file": "assets/030_sub_hand_date.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/030_sub_date_01.png"
     },
     {
       "index": 31,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 12,
-      "h": 42,
-      "file": "assets/031_sub_hand_seconds.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/031_sub_date_02.png"
     },
     {
       "index": 32,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 14,
-      "h": 52,
-      "file": "assets/032_sub_hand_battery.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/032_sub_date_03.png"
     },
     {
       "index": 33,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 22,
-      "h": 148,
-      "file": "assets/033_main_hand_hour.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/033_sub_date_04.png"
     },
     {
       "index": 34,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 18,
-      "h": 202,
-      "file": "assets/034_main_hand_minute.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/034_sub_date_05.png"
     },
     {
       "index": 35,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 20,
-      "h": 232,
-      "file": "assets/035_main_hand_second.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/035_sub_date_06.png"
     },
     {
       "index": 36,
-      "cf": 4,
-      "cfName": "RGB565",
-      "w": 270,
-      "h": 270,
-      "file": "assets/036_aod_preview.png"
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/036_sub_date_07.png"
     },
     {
       "index": 37,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 466,
-      "h": 466,
-      "file": "assets/037_aod_bg.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/037_sub_date_08.png"
     },
     {
       "index": 38,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 22,
-      "h": 148,
-      "file": "assets/038_aod_hand_hour.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/038_sub_date_09.png"
     },
     {
       "index": 39,
       "cf": 5,
       "cfName": "RGB565+A8",
-      "w": 18,
-      "h": 202,
-      "file": "assets/039_aod_hand_minute.png"
+      "w": 114,
+      "h": 114,
+      "file": "assets/039_sub_date_10.png"
+    },
+    {
+      "index": 40,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/040_sub_date_11.png"
+    },
+    {
+      "index": 41,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/041_sub_date_12.png"
+    },
+    {
+      "index": 42,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/042_sub_date_13.png"
+    },
+    {
+      "index": 43,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/043_sub_date_14.png"
+    },
+    {
+      "index": 44,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/044_sub_date_15.png"
+    },
+    {
+      "index": 45,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/045_sub_date_16.png"
+    },
+    {
+      "index": 46,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/046_sub_date_17.png"
+    },
+    {
+      "index": 47,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/047_sub_date_18.png"
+    },
+    {
+      "index": 48,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/048_sub_date_19.png"
+    },
+    {
+      "index": 49,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/049_sub_date_20.png"
+    },
+    {
+      "index": 50,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/050_sub_date_21.png"
+    },
+    {
+      "index": 51,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/051_sub_date_22.png"
+    },
+    {
+      "index": 52,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/052_sub_date_23.png"
+    },
+    {
+      "index": 53,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/053_sub_date_24.png"
+    },
+    {
+      "index": 54,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/054_sub_date_25.png"
+    },
+    {
+      "index": 55,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/055_sub_date_26.png"
+    },
+    {
+      "index": 56,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/056_sub_date_27.png"
+    },
+    {
+      "index": 57,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/057_sub_date_28.png"
+    },
+    {
+      "index": 58,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/058_sub_date_29.png"
+    },
+    {
+      "index": 59,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/059_sub_date_30.png"
+    },
+    {
+      "index": 60,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 114,
+      "h": 114,
+      "file": "assets/060_sub_date_31.png"
+    },
+    {
+      "index": 61,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 14,
+      "h": 50,
+      "file": "assets/061_sub_hand_seconds.png"
+    },
+    {
+      "index": 62,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/062_sub_batt_00.png"
+    },
+    {
+      "index": 63,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/063_sub_batt_05.png"
+    },
+    {
+      "index": 64,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/064_sub_batt_10.png"
+    },
+    {
+      "index": 65,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/065_sub_batt_15.png"
+    },
+    {
+      "index": 66,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/066_sub_batt_20.png"
+    },
+    {
+      "index": 67,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/067_sub_batt_25.png"
+    },
+    {
+      "index": 68,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/068_sub_batt_30.png"
+    },
+    {
+      "index": 69,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/069_sub_batt_35.png"
+    },
+    {
+      "index": 70,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/070_sub_batt_40.png"
+    },
+    {
+      "index": 71,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/071_sub_batt_45.png"
+    },
+    {
+      "index": 72,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/072_sub_batt_50.png"
+    },
+    {
+      "index": 73,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/073_sub_batt_55.png"
+    },
+    {
+      "index": 74,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/074_sub_batt_60.png"
+    },
+    {
+      "index": 75,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/075_sub_batt_65.png"
+    },
+    {
+      "index": 76,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/076_sub_batt_70.png"
+    },
+    {
+      "index": 77,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/077_sub_batt_75.png"
+    },
+    {
+      "index": 78,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/078_sub_batt_80.png"
+    },
+    {
+      "index": 79,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/079_sub_batt_85.png"
+    },
+    {
+      "index": 80,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/080_sub_batt_90.png"
+    },
+    {
+      "index": 81,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 104,
+      "h": 104,
+      "file": "assets/081_sub_batt_95.png"
+    },
+    {
+      "index": 82,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 26,
+      "h": 176,
+      "file": "assets/082_main_hand_hour.png"
+    },
+    {
+      "index": 83,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 22,
+      "h": 240,
+      "file": "assets/083_main_hand_minute.png"
+    },
+    {
+      "index": 84,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 22,
+      "h": 274,
+      "file": "assets/084_main_hand_second.png"
+    },
+    {
+      "index": 85,
+      "cf": 4,
+      "cfName": "RGB565",
+      "w": 270,
+      "h": 270,
+      "file": "assets/085_aod_preview.png"
+    },
+    {
+      "index": 86,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 466,
+      "h": 466,
+      "file": "assets/086_aod_bg.png"
+    },
+    {
+      "index": 87,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 26,
+      "h": 176,
+      "file": "assets/087_aod_hand_hour.png"
+    },
+    {
+      "index": 88,
+      "cf": 5,
+      "cfName": "RGB565+A8",
+      "w": 22,
+      "h": 240,
+      "file": "assets/088_aod_hand_minute.png"
     }
   ]
 }

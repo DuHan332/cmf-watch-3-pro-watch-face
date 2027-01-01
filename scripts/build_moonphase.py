@@ -60,12 +60,12 @@ SS = 4  # 4x supersampling for razor-sharp horological precision
 
 TARGET_YEAR = 2027
 MOON_PHASES = 28
-MOON_SPRITE_SIZE = 92
-MOON_CX, MOON_CY = CX, 336
+MOON_SPRITE_SIZE = 108
+MOON_CX, MOON_CY = CX, 354
 
-SUB_L_CX, SUB_L_CY = 128, CY  # 9 o'clock coaxial subdial (Pointer Date + Small Seconds)
-SUB_R_CX, SUB_R_CY = 338, CY  # 3 o'clock subdial (Analog Power / Battery %)
-SUB_R = 49
+SUB_L_CX, SUB_L_CY = 109, CY  # 9 o'clock coaxial subdial (Pointer Date + Small Seconds)
+SUB_R_CX, SUB_R_CY = 357, CY  # 3 o'clock subdial (Analog Power / Battery %)
+SUB_R = 58
 
 FONT_REG = "/usr/share/fonts/truetype/freefont/FreeSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"
@@ -285,7 +285,7 @@ def _render_base_horology_dial() -> Image.Image:
     subdials = (
         (float(SUB_L_CX), float(SUB_L_CY), float(SUB_R), True),
         (float(SUB_R_CX), float(SUB_R_CY), float(SUB_R), True),
-        (float(MOON_CX), float(MOON_CY), 49.0, False),
+        (float(MOON_CX), float(MOON_CY), float(SUB_R), False),
     )
 
     # Light direction from upper-left (~10:30 o'clock = -135 deg)
@@ -304,26 +304,7 @@ def _render_base_horology_dial() -> Image.Image:
             # Directional dot against upper-left studio light
             dir_l = (dx * lx + dy * ly) / (r + 1e-6)
 
-            if r >= 192.0:
-                # --- Polished Black Ceramic Tachymeter Bezel ---
-                # Glossy ceramic sheen: broad specular sweep along 10:30 <-> 4:30 diagonal
-                diag = math.cos(2.0 * (ang - light_ang))
-                sheen = max(0.0, diag) ** 3
-                # Subtle curved bevel highlight near outer & inner edges of bezel
-                edge_t = (r - 192.0) / 41.0
-                crown = math.sin(edge_t * math.pi)
-                base = 7.5 + 15.0 * sheen * (0.45 + 0.55 * crown) + 4.5 * max(0.0, dir_l) * crown
-                # Crisp chamfered metallic inner bezel rim at r = 192..194.5
-                if r < 194.2:
-                    rim = 1.0 - abs(r - 192.9) / 1.4
-                    rim = max(0.0, rim)
-                    spec = 0.55 + 0.45 * dir_l
-                    base += rim * (46.0 + 58.0 * spec)
-                val = int(max(0, min(255, base)))
-                px[x, y] = (val, int(min(255, val * 1.02)), int(min(255, val * 1.06)), 255)
-                continue
-
-            # --- Inner Dial Plane (r < 192) ---
+            # --- Full-Bleed Sunburst Dial Plane (r <= 233) ---
             # 1. Anisotropic metallic sunburst (classic bowtie reflection + fine radial micro-grain)
             bowtie = (math.cos(2.0 * (ang - math.radians(-128.0))) * 0.5 + 0.5) ** 2.2
             # Subtle radial micro-brushing streaks (deterministic angular harmonics)
@@ -333,20 +314,25 @@ def _render_base_horology_dial() -> Image.Image:
                 + 0.15 * math.cos(ang * 211.0)
                 + 0.10 * math.sin(ang * 347.0)
             )
-            radial_falloff = 1.0 - 0.35 * ((r / 192.0) ** 2)
+            radial_falloff = 1.0 - 0.35 * ((r / 230.0) ** 2)
             base = 9.0 + (22.0 * bowtie + 4.5 * brush) * radial_falloff
 
-            # 2. Stepped Speedmaster outer minute track (pie-pan recess at r = 175..192)
-            if r >= 175.0:
-                # Subtle concave shadow right under the bezel wall (r=188..192)
-                if r > 187.5:
-                    base *= 0.62 + 0.38 * ((192.0 - r) / 4.5)
+            # 2. Stepped Speedmaster outer minute track (pie-pan recess at r = 210..230)
+            if r >= 210.0:
+                if r > 226.0:
+                    base *= 0.62 + 0.38 * max(0.0, (230.0 - r) / 4.0)
                 else:
                     base *= 0.86
-                # Fine metallic step highlight right at r = 175.5
-                if r < 177.2:
-                    step_hi = max(0.0, 1.0 - abs(r - 175.8) / 1.2)
+                # Fine metallic step highlight right at r = 210.8
+                if r < 212.2:
+                    step_hi = max(0.0, 1.0 - abs(r - 210.8) / 1.2)
                     base += step_hi * (14.0 + 14.0 * max(-0.5, dir_l))
+
+            # Crisp chamfered metallic outer chapter rim at r = 229.5..232.8
+            if r >= 229.2:
+                rim = max(0.0, 1.0 - abs(r - 231.0) / 1.6)
+                spec = 0.50 + 0.50 * dir_l
+                base += rim * (38.0 + 52.0 * spec)
 
             # 3. Check recessed subdials (9h, 3h, 6h)
             for scx, scy, sr, has_snailing in subdials:
@@ -445,117 +431,95 @@ def render_main_bg() -> tuple[Image.Image, Image.Image]:
     gdraw = ImageDraw.Draw(gfx_overlay)
     tdraw = ImageDraw.Draw(txt_overlay)
 
-    # 1. Authentic Speedmaster Tachymeter scale on outer ceramic bezel
-    f_tachy = ImageFont.truetype(FONT_BOLD, int(_s(11.0)))
-    f_tachy_lbl = ImageFont.truetype(FONT_BOLD, int(_s(9.2)))
-    tachy_vals = [
-        (500, True), (400, True), (350, False), (300, True), (275, False),
-        (250, True), (225, False), (200, True), (180, False), (160, True),
-        (150, False), (140, True), (130, False), (120, True), (110, True),
-        (100, True), (90, True), (85, True), (80, True), (75, True),
-        (70, True), (65, True), (60, True),
-    ]
-    for val, show_num in tachy_vals:
-        deg = (3600.0 / val) * 6.0
-        rad = math.radians(deg - 90.0)
-        ca, sa = math.cos(rad), math.sin(rad)
-        dot_r = _s(1.35 if show_num else 1.0)
-        dx, dy = _s(CX + 198.5 * ca), _s(CY + 198.5 * sa)
-        gdraw.ellipse((dx - dot_r, dy - dot_r, dx + dot_r, dy + dot_r), fill=TACHY_TEXT)
-        if show_num:
-            tx, ty = _s(CX + 213.5 * ca), _s(CY + 213.5 * sa)
-            _draw_centered_text(tdraw, tx, ty, str(val), f_tachy, TACHY_TEXT)
-    _draw_centered_text(tdraw, _s(CX + 70), _s(CY - 201), "TACHY", f_tachy_lbl, MICRO_TEXT, tracking=_s(0.8))
-
-    # 2. 1/5th-second precision track (r = 179..188)
+    # 1. 1/5th-second precision track (r = 214..226)
     for step in range(300):
         deg = step * 1.2
         if step % 25 == 0:
             continue
         if step % 5 == 0:
-            _draw_radial_bar(gdraw, CX, CY, deg, 178.0, 188.0, 1.3, 1.3, SILVER_MID)
+            _draw_radial_bar(gdraw, CX, CY, deg, 214.0, 226.0, 1.5, 1.5, SILVER_MID)
         else:
-            _draw_radial_bar(gdraw, CX, CY, deg, 182.5, 188.0, 0.75, 0.75, (92, 96, 106, 255))
+            _draw_radial_bar(gdraw, CX, CY, deg, 219.2, 226.0, 0.85, 0.85, (92, 96, 106, 255))
 
-    # 3. 3D Applied faceted Rhodium-Silver baton hour indices
+    # 2. 3D Applied faceted Rhodium-Silver baton hour indices
     for h in range(12):
         deg = h * 30.0
         if h == 0:
-            _draw_applied_index(gdraw, -1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
-            _draw_applied_index(gdraw, 1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
-            for d_off in (-4.6, 4.6):
+            _draw_applied_index(gdraw, -1.55, 190.0, 224.0, 2.8, 3.7, with_lume=False)
+            _draw_applied_index(gdraw, 1.55, 190.0, 224.0, 2.8, 3.7, with_lume=False)
+            for d_off in (-4.2, 4.2):
                 rad = math.radians(d_off - 90.0)
-                dx, dy = _s(CX + 180.5 * math.cos(rad)), _s(CY + 180.5 * math.sin(rad))
-                dr = _s(2.1)
-                gdraw.ellipse((dx - dr + _s(0.8), dy - dr + _s(0.8), dx + dr + _s(0.8), dy + dr + _s(0.8)), fill=(0, 0, 0, 140))
+                dx, dy = _s(CX + 217.5 * math.cos(rad)), _s(CY + 217.5 * math.sin(rad))
+                dr = _s(2.5)
+                gdraw.ellipse((dx - dr + _s(0.9), dy - dr + _s(0.9), dx + dr + _s(0.9), dy + dr + _s(0.9)), fill=(0, 0, 0, 140))
                 gdraw.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=LUME_WHITE)
         elif h == 6:
-            _draw_applied_index(gdraw, deg, 179.0, 187.5, 3.0, 3.5, with_lume=False)
+            _draw_applied_index(gdraw, deg, 215.5, 225.0, 3.4, 4.0, with_lume=False)
         elif h in (3, 9):
-            _draw_applied_index(gdraw, deg, 177.5, 187.5, 2.9, 3.5, with_lume=True)
+            _draw_applied_index(gdraw, deg, 213.5, 225.0, 3.3, 4.0, with_lume=True)
         else:
-            _draw_applied_index(gdraw, deg, 158.0, 186.5, 2.6, 4.4, with_lume=True)
+            _draw_applied_index(gdraw, deg, 190.0, 224.0, 3.0, 5.2, with_lume=True)
 
-    # 4. Upper-dial horological wordmark (normal dial only)
-    f_title = ImageFont.truetype(FONT_BOLD, int(_s(11.2)))
-    f_sub = ImageFont.truetype(FONT_REG, int(_s(8.4)))
-    _draw_centered_text(tdraw, _s(CX), _s(122), "LUNARMASTER", f_title, SILVER_HI, tracking=_s(2.4))
-    _draw_centered_text(tdraw, _s(CX), _s(137), "SYNODIC 29.5D", f_sub, MICRO_TEXT, tracking=_s(2.2))
+    # 3. Upper-dial horological wordmark (normal dial only)
+    f_title = ImageFont.truetype(FONT_BOLD, int(_s(13.0)))
+    f_sub = ImageFont.truetype(FONT_REG, int(_s(9.6)))
+    _draw_centered_text(tdraw, _s(CX), _s(104), "LUNARMASTER", f_title, SILVER_HI, tracking=_s(2.8))
+    _draw_centered_text(tdraw, _s(CX), _s(122), "SYNODIC 29.5D", f_sub, MICRO_TEXT, tracking=_s(2.5))
 
-    # 5A. 9 O'clock Coaxial Subdial markings: Outer 1..31 Pointer Date + Inner 60/20/40 Small Seconds
-    r_sec_ring = _s(31.0)
+    # 4A. 9 O'clock Coaxial Subdial markings: Outer 1..31 Pointer Date + Inner 60/20/40 Small Seconds
+    r_sec_ring = _s(36.5)
     gdraw.ellipse(
         (_s(SUB_L_CX) - r_sec_ring, _s(SUB_L_CY) - r_sec_ring, _s(SUB_L_CX) + r_sec_ring, _s(SUB_L_CY) + r_sec_ring),
         outline=(64, 68, 78, 255),
-        width=max(1, int(_s(0.9))),
+        width=max(1, int(_s(1.0))),
     )
-    f_date_num = ImageFont.truetype(FONT_BOLD, int(_s(8.4)))
+    f_date_num = ImageFont.truetype(FONT_BOLD, int(_s(10.0)))
     labeled_days = {31, 5, 10, 15, 20, 25}
     for d_val in range(1, 32):
         deg = (d_val / 31.0) * 360.0
         rad = math.radians(deg - 90.0)
         ca, sa = math.cos(rad), math.sin(rad)
         if d_val in labeled_days:
-            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 44.5, 47.6, 1.3, 1.3, SILVER_HI)
-            tx = _s(SUB_L_CX + 38.2 * ca)
-            ty = _s(SUB_L_CY + 38.2 * sa)
+            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 52.5, 56.2, 1.5, 1.5, SILVER_HI)
+            tx = _s(SUB_L_CX + 45.2 * ca)
+            ty = _s(SUB_L_CY + 45.2 * sa)
             col = CHRONO_RED if d_val == 31 else SILVER_HI
             _draw_centered_text(tdraw, tx, ty, str(d_val), f_date_num, col)
         else:
-            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 44.0, 47.3, 0.85, 0.85, SILVER_LO)
+            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 52.0, 56.0, 1.0, 1.0, SILVER_LO)
 
-    f_sec_num = ImageFont.truetype(FONT_REG, int(_s(7.2)))
+    f_sec_num = ImageFont.truetype(FONT_REG, int(_s(8.5)))
     for k in range(12):
         deg = k * 30.0
         is_major = k in (0, 4, 8)
         _draw_radial_bar(
             gdraw, SUB_L_CX, SUB_L_CY, deg,
-            26.5 if is_major else 28.0, 30.5,
-            1.1 if is_major else 0.75, 1.1 if is_major else 0.75,
+            31.5 if is_major else 33.2, 36.0,
+            1.25 if is_major else 0.85, 1.25 if is_major else 0.85,
             SILVER_MID if is_major else SILVER_LO,
         )
     for sec_lbl, deg in (("60", 0.0), ("20", 120.0), ("40", 240.0)):
         rad = math.radians(deg - 90.0)
         _draw_centered_text(
             tdraw,
-            _s(SUB_L_CX + 20.0 * math.cos(rad)),
-            _s(SUB_L_CY + 20.0 * math.sin(rad)),
+            _s(SUB_L_CX + 23.5 * math.cos(rad)),
+            _s(SUB_L_CY + 23.5 * math.sin(rad)),
             sec_lbl,
             f_sec_num,
             MICRO_TEXT,
         )
 
-    # 5B. 3 O'clock Subdial markings: Analog Power / Battery Gauge (0..100%)
-    r_arc = _s(45.5)
+    # 4B. 3 O'clock Subdial markings: Analog Power / Battery Gauge (0..100%)
+    r_arc = _s(53.8)
     gdraw.arc(
         (_s(SUB_R_CX) - r_arc, _s(SUB_R_CY) - r_arc, _s(SUB_R_CX) + r_arc, _s(SUB_R_CY) + r_arc),
         start=-90,
         end=-18,
         fill=CHRONO_RED,
-        width=max(1, int(_s(2.4))),
+        width=max(1, int(_s(2.8))),
     )
-    f_pwr_num = ImageFont.truetype(FONT_BOLD, int(_s(9.0)))
-    f_pwr_lbl = ImageFont.truetype(FONT_BOLD, int(_s(7.5)))
+    f_pwr_num = ImageFont.truetype(FONT_BOLD, int(_s(10.6)))
+    f_pwr_lbl = ImageFont.truetype(FONT_BOLD, int(_s(8.8)))
     for k in range(20):
         pct = k * 5
         deg = pct * 3.6
@@ -564,13 +528,13 @@ def render_main_bg() -> tuple[Image.Image, Image.Image]:
         col = CHRONO_RED if is_low else (SILVER_HI if is_card else SILVER_LO)
         _draw_radial_bar(
             gdraw, SUB_R_CX, SUB_R_CY, deg,
-            40.5 if is_card else 43.0, 47.3,
-            1.5 if is_card else 0.9, 1.5 if is_card else 0.9,
+            48.0 if is_card else 51.0, 56.0,
+            1.75 if is_card else 1.05, 1.75 if is_card else 1.05,
             col,
         )
     for lbl, deg in (("100", 0.0), ("25", 90.0), ("50", 180.0), ("75", 270.0)):
         rad = math.radians(deg - 90.0)
-        r_txt = 31.0 if lbl != "100" else 31.5
+        r_txt = 37.0 if lbl != "100" else 37.5
         _draw_centered_text(
             tdraw,
             _s(SUB_R_CX + r_txt * math.cos(rad)),
@@ -579,7 +543,7 @@ def render_main_bg() -> tuple[Image.Image, Image.Image]:
             f_pwr_num,
             SILVER_HI,
         )
-    _draw_centered_text(tdraw, _s(SUB_R_CX), _s(SUB_R_CY + 14.5), "POWER", f_pwr_lbl, MICRO_TEXT, tracking=_s(1.2))
+    _draw_centered_text(tdraw, _s(SUB_R_CX), _s(SUB_R_CY + 17.0), "POWER", f_pwr_lbl, MICRO_TEXT, tracking=_s(1.4))
 
     dial_notext = base_img.copy()
     dial_notext.alpha_composite(gfx_overlay.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
@@ -650,8 +614,8 @@ def render_pointer_date_hand() -> tuple[Image.Image, int, int]:
 
 def render_small_seconds_hand() -> tuple[Image.Image, int, int]:
     """Render crisp silver 9h Small Seconds hand (coaxial with Pointer Date)."""
-    w, h = 12, 42
-    px, py = 6, 32  # 32 px forward to inner 60/20/40 ring, 10 px tail
+    w, h = 14, 50
+    px, py = 7, 38  # 38 px forward to inner 60/20/40 ring, 12 px tail
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     cx = _s(px)
@@ -659,65 +623,122 @@ def render_small_seconds_hand() -> tuple[Image.Image, int, int]:
     # Subtle dark shadow halo so it reads clearly over the coaxial date hand
     d.polygon(
         [
-            (cx - _s(1.3), _s(py - 29.5)),
-            (cx + _s(1.3), _s(py - 29.5)),
-            (cx + _s(2.0), _s(py + 8.0)),
-            (cx - _s(2.0), _s(py + 8.0)),
+            (cx - _s(1.5), _s(py - 34.5)),
+            (cx + _s(1.5), _s(py - 34.5)),
+            (cx + _s(2.3), _s(py + 9.5)),
+            (cx - _s(2.3), _s(py + 9.5)),
         ],
         fill=(0, 0, 0, 175),
     )
     # Tapered polished rhodium-silver subdial needle
     d.polygon(
         [
-            (cx - _s(0.6), _s(py - 29.0)),
-            (cx + _s(0.6), _s(py - 29.0)),
-            (cx + _s(1.4), _s(py + 7.5)),
-            (cx - _s(1.4), _s(py + 7.5)),
+            (cx - _s(0.7), _s(py - 34.0)),
+            (cx + _s(0.7), _s(py - 34.0)),
+            (cx + _s(1.6), _s(py + 9.0)),
+            (cx - _s(1.6), _s(py + 9.0)),
         ],
         fill=SILVER_HI,
     )
-    hr = _s(3.2)
+    hr = _s(3.8)
     d.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=SILVER_HI)
-    pr = _s(1.2)
+    pr = _s(1.4)
     d.ellipse((cx - pr, _s(py) - pr, cx + pr, _s(py) + pr), fill=BLACK)
 
     return img.resize((w, h), Image.Resampling.LANCZOS), px, py
 
 
-def render_battery_hand() -> tuple[Image.Image, int, int]:
-    """Render crisp Speedmaster 3h analog Power/Battery gauge hand."""
-    w, h = 14, 52
-    px, py = 7, 42  # 42 px forward to 0..100% scale, 10 px tail
+DATE_FRAME_SIZE = 114
+BATT_FRAME_SIZE = 104
+BATT_UNIQUE_FRAMES = 20  # Every 5% (0, 5, ..., 95; 100 wraps to 0° / 12 o'clock)
+
+
+def _bake_rotated_hand_frames(
+    hand_hi: Image.Image,
+    px: int,
+    py: int,
+    frame_size: int,
+    angles_cw_deg: list[float],
+) -> list[Image.Image]:
+    """Place a supersampled upright hand at canvas center, rotate for each CW angle, and downsample."""
+    hi_size = frame_size * SS
+    base = Image.new("RGBA", (hi_size, hi_size), (0, 0, 0, 0))
+    paste_x = hi_size // 2 - px * SS
+    paste_y = hi_size // 2 - py * SS
+    base.paste(hand_hi, (paste_x, paste_y), hand_hi)
+
+    frames: list[Image.Image] = []
+    for deg in angles_cw_deg:
+        if abs(deg % 360.0) < 1e-6:
+            rot = base
+        else:
+            rot = base.rotate(-deg, resample=Image.Resampling.BICUBIC)
+        frames.append(rot.resize((frame_size, frame_size), Image.Resampling.LANCZOS))
+    return frames
+
+
+def render_pointer_date_frames() -> list[Image.Image]:
+    """Render 31 pre-rotated frames (day 1..31) for the 9h Pointer Date needle."""
+    w, h = 16, 66
+    px, py = 8, 54
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     cx = _s(px)
 
-    # Pointed rhodium-silver alpha/baton subdial hand
     d.polygon(
         [
-            (cx, _s(py - 40.0)),
-            (cx + _s(2.2), _s(py - 26.0)),
-            (cx + _s(1.7), _s(py + 8.0)),
-            (cx - _s(1.7), _s(py + 8.0)),
-            (cx - _s(2.2), _s(py - 26.0)),
+            (cx - _s(1.0), _s(py - 44.5)),
+            (cx + _s(1.0), _s(py - 44.5)),
+            (cx + _s(1.4), _s(py + 9.0)),
+            (cx - _s(1.4), _s(py + 9.0)),
+        ],
+        fill=SILVER_MID,
+    )
+    tip_cy = _s(py - 48.5)
+    r_out = _s(4.6)
+    d.ellipse((cx - r_out, tip_cy - r_out, cx + r_out, tip_cy + r_out), fill=CHRONO_RED)
+    r_cut = _s(3.2)
+    d.ellipse((cx - r_cut, tip_cy - _s(2.5) - r_cut, cx + r_cut, tip_cy - _s(2.5) + r_cut), fill=(0, 0, 0, 0))
+    hr = _s(4.4)
+    d.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=SILVER_HI)
+
+    angles = [(day / 31.0) * 360.0 for day in range(1, 32)]
+    return _bake_rotated_hand_frames(img, px, py, DATE_FRAME_SIZE, angles)
+
+
+def render_battery_frames() -> list[Image.Image]:
+    """Render 20 pre-rotated frames (0%, 5%, ..., 95%) for the 3h analog Battery needle."""
+    w, h = 16, 62
+    px, py = 8, 50
+    img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx = _s(px)
+
+    d.polygon(
+        [
+            (cx, _s(py - 47.5)),
+            (cx + _s(2.6), _s(py - 31.0)),
+            (cx + _s(2.0), _s(py + 9.5)),
+            (cx - _s(2.0), _s(py + 9.5)),
+            (cx - _s(2.6), _s(py - 31.0)),
         ],
         fill=SILVER_HI,
     )
-    # Subtle red tip accent matching the Speedmaster chronograph theme
     d.polygon(
         [
-            (cx, _s(py - 40.0)),
-            (cx + _s(1.3), _s(py - 32.0)),
-            (cx - _s(1.3), _s(py - 32.0)),
+            (cx, _s(py - 47.5)),
+            (cx + _s(1.5), _s(py - 38.0)),
+            (cx - _s(1.5), _s(py - 38.0)),
         ],
         fill=CHRONO_RED,
     )
-    hr = _s(3.6)
+    hr = _s(4.2)
     d.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=SILVER_HI)
-    pr = _s(1.3)
+    pr = _s(1.5)
     d.ellipse((cx - pr, _s(py) - pr, cx + pr, _s(py) + pr), fill=BLACK)
 
-    return img.resize((w, h), Image.Resampling.LANCZOS), px, py
+    angles = [(k / BATT_UNIQUE_FRAMES) * 360.0 for k in range(BATT_UNIQUE_FRAMES)]
+    return _bake_rotated_hand_frames(img, px, py, BATT_FRAME_SIZE, angles)
 
 
 def render_baton_hand(
@@ -788,36 +809,36 @@ def render_baton_hand(
 
 def render_second_hand() -> tuple[Image.Image, int, int]:
     """Render Speedmaster chronograph sweep second hand with red-accented tip."""
-    w, h = 20, 232
-    px, py = 10, 186
+    w, h = 22, 274
+    px, py = 11, 220
     img = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     cx = _s(px)
 
     d.polygon(
         [
-            (cx - _s(0.85), _s(py - 183)),
-            (cx + _s(0.85), _s(py - 183)),
-            (cx + _s(1.45), _s(py + 36)),
-            (cx - _s(1.45), _s(py + 36)),
+            (cx - _s(0.95), _s(py - 217)),
+            (cx + _s(0.95), _s(py - 217)),
+            (cx + _s(1.65), _s(py + 42)),
+            (cx - _s(1.65), _s(py + 42)),
         ],
         fill=SILVER_HI,
     )
     d.polygon(
         [
-            (cx - _s(0.85), _s(py - 183)),
-            (cx + _s(0.85), _s(py - 183)),
-            (cx + _s(1.05), _s(py - 148)),
-            (cx - _s(1.05), _s(py - 148)),
+            (cx - _s(0.95), _s(py - 217)),
+            (cx + _s(0.95), _s(py - 217)),
+            (cx + _s(1.15), _s(py - 176)),
+            (cx - _s(1.15), _s(py - 176)),
         ],
         fill=CHRONO_RED,
     )
-    cw_r = _s(3.4)
-    d.ellipse((cx - cw_r, _s(py + 36) - cw_r, cx + cw_r, _s(py + 36) + cw_r), fill=SILVER_MID)
+    cw_r = _s(3.8)
+    d.ellipse((cx - cw_r, _s(py + 42) - cw_r, cx + cw_r, _s(py + 42) + cw_r), fill=SILVER_MID)
 
-    hr = _s(6.2)
+    hr = _s(6.8)
     d.ellipse((cx - hr, _s(py) - hr, cx + hr, _s(py) + hr), fill=SILVER_HI)
-    pr = _s(2.4)
+    pr = _s(2.6)
     d.ellipse((cx - pr, _s(py) - pr, cx + pr, _s(py) + pr), fill=BLACK)
 
     return img.resize((w, h), Image.Resampling.LANCZOS), px, py
@@ -847,23 +868,23 @@ def build_moonphase_project() -> Path:
     aod_bg = render_aod_bg(main_bg_notext)
     moon_sprites = render_moonphase_sprites()
 
-    date_hand, d_px, d_py = render_pointer_date_hand()
+    date_frames_imgs = render_pointer_date_frames()
     ssec_hand, ss_px, ss_py = render_small_seconds_hand()
-    batt_hand, b_px, b_py = render_battery_hand()
+    batt_frames_imgs = render_battery_frames()
 
     hour_hand, h_px, h_py = render_baton_hand(
-        w=22, h=148, px=11, py=122, length=118, tail=22, half_w=4.6, aod=False
+        w=26, h=176, px=13, py=146, length=142, tail=26, half_w=5.4, aod=False
     )
     min_hand, m_px, m_py = render_baton_hand(
-        w=18, h=202, px=9, py=172, length=168, tail=26, half_w=3.4, aod=False
+        w=22, h=240, px=11, py=204, length=200, tail=31, half_w=4.0, aod=False
     )
     sec_hand, s_px, s_py = render_second_hand()
 
     aod_hour, ah_px, ah_py = render_baton_hand(
-        w=22, h=148, px=11, py=122, length=118, tail=22, half_w=4.4, aod=True, with_hub_cap=False
+        w=26, h=176, px=13, py=146, length=142, tail=26, half_w=5.2, aod=True, with_hub_cap=False
     )
     aod_min, am_px, am_py = render_baton_hand(
-        w=18, h=202, px=9, py=172, length=168, tail=26, half_w=3.2, aod=True, with_hub_cap=True
+        w=22, h=240, px=11, py=204, length=200, tail=31, half_w=3.8, aod=True, with_hub_cap=True
     )
 
     placeholder_thumb = Image.new("RGB", (270, 270), (0, 0, 0))
@@ -877,12 +898,16 @@ def build_moonphase_project() -> Path:
     for i, im in enumerate(moon_sprites):
         resources_spec.append((f"{len(resources_spec):03d}_moon_phase_{i:02d}.png", CF_RGB565_A8, im))
 
-    date_hand_idx = len(resources_spec)
-    resources_spec.append((f"{date_hand_idx:03d}_sub_hand_date.png", CF_RGB565_A8, date_hand))
+    date_start = len(resources_spec)
+    for d_idx, im in enumerate(date_frames_imgs, start=1):
+        resources_spec.append((f"{len(resources_spec):03d}_sub_date_{d_idx:02d}.png", CF_RGB565_A8, im))
+
     ssec_hand_idx = len(resources_spec)
     resources_spec.append((f"{ssec_hand_idx:03d}_sub_hand_seconds.png", CF_RGB565_A8, ssec_hand))
-    batt_hand_idx = len(resources_spec)
-    resources_spec.append((f"{batt_hand_idx:03d}_sub_hand_battery.png", CF_RGB565_A8, batt_hand))
+
+    batt_start = len(resources_spec)
+    for b_idx, im in enumerate(batt_frames_imgs):
+        resources_spec.append((f"{len(resources_spec):03d}_sub_batt_{b_idx * 5:02d}.png", CF_RGB565_A8, im))
 
     hour_idx = len(resources_spec)
     resources_spec.append((f"{hour_idx:03d}_main_hand_hour.png", CF_RGB565_A8, hour_hand))
@@ -955,6 +980,14 @@ def build_moonphase_project() -> Path:
             }
         )
 
+    # 32-entry table for day 0..31 -> exact pre-rotated pointer date sprite (index 0 -> day 31)
+    date_frame_table = [date_start + 30] + [date_start + d for d in range(31)]
+    # 101-entry table for battery 0..100% -> pre-rotated battery needle sprite (every 5%, 0..95; 100 wraps to 0°)
+    # Using 101 entries ensures idx == battery under both (v % N) and (v * (N - 1) / 100) firmware indexing.
+    batt_frame_table = [
+        batt_start + (int(round(pct / 5.0)) % BATT_UNIQUE_FRAMES) for pct in range(101)
+    ]
+
     main_subs: list[dict] = [
         {"tag": TAG_NAME, "text": "Moonphase"},
         {
@@ -982,22 +1015,21 @@ def build_moonphase_project() -> Path:
             ],
         },
         *moon_layers,
-        # 9 o'clock Coaxial Hand 1: Pointer Date (0x17, max=31, red crescent tip)
+        # 9 o'clock Coaxial Hand 1: Pointer Date (0x17, pre-rotated TAG_IMAGE frame sheet for native firmware support)
         {
-            "tag": TAG_HAND,
+            "tag": TAG_IMAGE,
             "subs": [
                 {
                     "tag": TAG_STRUCT,
-                    "x": SUB_L_CX - d_px,
-                    "y": SUB_L_CY - d_py,
+                    "x": SUB_L_CX - DATE_FRAME_SIZE // 2,
+                    "y": SUB_L_CY - DATE_FRAME_SIZE // 2,
                     "meta": make_meta(0x17, 31),
-                    "refType": 0x61,
-                    "images": [date_hand_idx],
-                },
-                {"tag": TAG_PIVOT, "flag": 1, "pivotX": d_px, "pivotY": d_py},
+                    "refType": 0x01,
+                    "images": date_frame_table,
+                }
             ],
         },
-        # 9 o'clock Coaxial Hand 2: Small Seconds (0x12, max=60)
+        # 9 o'clock Coaxial Hand 2: Small Seconds (0x12, native clock hand)
         {
             "tag": TAG_HAND,
             "subs": [
@@ -1012,19 +1044,18 @@ def build_moonphase_project() -> Path:
                 {"tag": TAG_PIVOT, "flag": 1, "pivotX": ss_px, "pivotY": ss_py},
             ],
         },
-        # 3 o'clock Analog Battery Hand (0x24, max=100)
+        # 3 o'clock Analog Battery Needle (0x24, 101-entry TAG_IMAGE frame sheet for native firmware support)
         {
-            "tag": TAG_HAND,
+            "tag": TAG_IMAGE,
             "subs": [
                 {
                     "tag": TAG_STRUCT,
-                    "x": SUB_R_CX - b_px,
-                    "y": SUB_R_CY - b_py,
+                    "x": SUB_R_CX - BATT_FRAME_SIZE // 2,
+                    "y": SUB_R_CY - BATT_FRAME_SIZE // 2,
                     "meta": make_meta(0x24, 100),
-                    "refType": 0x61,
-                    "images": [batt_hand_idx],
-                },
-                {"tag": TAG_PIVOT, "flag": 1, "pivotX": b_px, "pivotY": b_py},
+                    "refType": 0x01,
+                    "images": batt_frame_table,
+                }
             ],
         },
         # Main hands (hour, minute, sweep second)
