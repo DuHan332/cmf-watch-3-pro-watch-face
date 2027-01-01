@@ -12,6 +12,7 @@ from .pixels import CF_RGB565, decode_resource_to_image, encode_image_to_resourc
 from .sources import (
     SimState,
     TAG_AOD,
+    TAG_BIND,
     TAG_FMT,
     TAG_GROUP,
     TAG_HAND,
@@ -45,6 +46,46 @@ def _find_sub(node: dict[str, Any], tag: int) -> dict[str, Any] | None:
         if sub.get("tag") == tag:
             return sub
     return None
+
+
+def _is_visible(node: dict[str, Any], sim: SimState) -> bool:
+    """Evaluate WFDL TAG_BIND (0x02) visibility conditions (matches FMC render.ts)."""
+    bind = _find_sub(node, TAG_BIND)
+    if not bind or not bind.get("hex"):
+        return True
+    raw = bytes.fromhex(bind["hex"])
+    if not raw:
+        return True
+    count = raw[0]
+    eq_conds: list[tuple[int, int]] = []
+    other_conds: list[tuple[int, int, int]] = []
+    for k in range(count):
+        off = 1 + 5 * k
+        if off + 5 > len(raw):
+            break
+        src_id = raw[off]
+        op = raw[off + 1] & 0x7F
+        val = raw[off + 2] | (raw[off + 3] << 8) | (raw[off + 4] << 16)
+        if val & 0x800000:
+            val -= 0x1000000
+        if op in (1, 3):  # eq / noData
+            eq_conds.append((src_id, val))
+        else:
+            other_conds.append((src_id, op, val))
+
+    if eq_conds and not any(int(round(sim.value_for(sid))) == v for sid, v in eq_conds):
+        return False
+    for sid, op, v in other_conds:
+        cur = sim.value_for(sid)
+        if op == 2 and cur == v:
+            return False
+        if op == 4 and not (cur < v):
+            return False
+        if op == 5 and not (cur >= v):
+            return False
+        if op == 6 and not (cur <= v):
+            return False
+    return True
 
 
 def _meta_info(struct_node: dict[str, Any]) -> tuple[int, int, int, int, int]:
@@ -99,6 +140,8 @@ def _draw_node(
     tag = node.get("tag")
     if tag in (TAG_PREVIEW, TAG_NAME):
         return
+    if not _is_visible(node, sim):
+        return
 
     if tag == TAG_GROUP:
         st = _find_sub(node, TAG_STRUCT)
@@ -125,8 +168,8 @@ def _draw_node(
         if len(frame_ids) == 1:
             idx = frame_ids[0]
         else:
-            val = int(round(sim.value_for(src_id)))
-            idx = frame_ids[max(0, min(len(frame_ids) - 1, val))]
+            val = math.floor(sim.value_for(src_id))
+            idx = frame_ids[val % len(frame_ids)]
         img = images.get(idx)
         if img is not None:
             canvas.alpha_composite(img, dest=(x, y))

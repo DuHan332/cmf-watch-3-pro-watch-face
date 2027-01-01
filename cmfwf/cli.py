@@ -166,6 +166,7 @@ def _cmd_preview(args: argparse.Namespace) -> int:
         hour=h,
         minute=m,
         second=s,
+        month=args.month,
         day=args.day,
         weekday=args.weekday,
         battery=args.battery,
@@ -264,6 +265,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_prev.add_argument("source", help="Path to .bin file or unpacked project directory")
     p_prev.add_argument("-o", "--out", help="Output directory for normal.png and aod.png")
     p_prev.add_argument("--time", default="10:09:36", help="Simulated time HH:MM or HH:MM:SS (default 10:09:36)")
+    p_prev.add_argument("--month", type=int, default=1, help="Simulated month 1..12 (default 1)")
     p_prev.add_argument("--day", type=int, default=8, help="Simulated day of month (default 8)")
     p_prev.add_argument("--weekday", type=int, default=4, help="Simulated weekday 0=Sun..6=Sat (default 4=Thu)")
     p_prev.add_argument("--battery", type=int, default=80, help="Simulated battery % (default 80)")
