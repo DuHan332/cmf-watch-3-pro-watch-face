@@ -431,15 +431,19 @@ def _draw_applied_index(
         )
 
 
-def render_main_bg() -> Image.Image:
-    """Render 466x466 Black Speedmaster Moonphase dial with real watch materiality."""
-    # Start from pixel-accurate sunburst + ceramic bezel + recessed snailing base
+def render_main_bg() -> tuple[Image.Image, Image.Image]:
+    """Render 466x466 Black Speedmaster Moonphase dial with real watch materiality.
+
+    Returns (main_bg_with_text, main_bg_without_text_or_numbers) so AOD can preserve
+    the full dial architecture while staying completely free of numbers and text.
+    """
     base_img = _render_base_horology_dial()
 
-    # Draw crisp 4x-supersampled markings, indices, and subdial scales on transparent overlay
     W = SIZE * SS
-    overlay = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
+    gfx_overlay = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    txt_overlay = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(gfx_overlay)
+    tdraw = ImageDraw.Draw(txt_overlay)
 
     # 1. Authentic Speedmaster Tachymeter scale on outer ceramic bezel
     f_tachy = ImageFont.truetype(FONT_BOLD, int(_s(11.0)))
@@ -457,11 +461,11 @@ def render_main_bg() -> Image.Image:
         ca, sa = math.cos(rad), math.sin(rad)
         dot_r = _s(1.35 if show_num else 1.0)
         dx, dy = _s(CX + 198.5 * ca), _s(CY + 198.5 * sa)
-        draw.ellipse((dx - dot_r, dy - dot_r, dx + dot_r, dy + dot_r), fill=TACHY_TEXT)
+        gdraw.ellipse((dx - dot_r, dy - dot_r, dx + dot_r, dy + dot_r), fill=TACHY_TEXT)
         if show_num:
             tx, ty = _s(CX + 213.5 * ca), _s(CY + 213.5 * sa)
-            _draw_centered_text(draw, tx, ty, str(val), f_tachy, TACHY_TEXT)
-    _draw_centered_text(draw, _s(CX + 70), _s(CY - 201), "TACHY", f_tachy_lbl, MICRO_TEXT, tracking=_s(0.8))
+            _draw_centered_text(tdraw, tx, ty, str(val), f_tachy, TACHY_TEXT)
+    _draw_centered_text(tdraw, _s(CX + 70), _s(CY - 201), "TACHY", f_tachy_lbl, MICRO_TEXT, tracking=_s(0.8))
 
     # 2. 1/5th-second precision track (r = 179..188)
     for step in range(300):
@@ -469,38 +473,38 @@ def render_main_bg() -> Image.Image:
         if step % 25 == 0:
             continue
         if step % 5 == 0:
-            _draw_radial_bar(draw, CX, CY, deg, 178.0, 188.0, 1.3, 1.3, SILVER_MID)
+            _draw_radial_bar(gdraw, CX, CY, deg, 178.0, 188.0, 1.3, 1.3, SILVER_MID)
         else:
-            _draw_radial_bar(draw, CX, CY, deg, 182.5, 188.0, 0.75, 0.75, (92, 96, 106, 255))
+            _draw_radial_bar(gdraw, CX, CY, deg, 182.5, 188.0, 0.75, 0.75, (92, 96, 106, 255))
 
     # 3. 3D Applied faceted Rhodium-Silver baton hour indices
     for h in range(12):
         deg = h * 30.0
         if h == 0:
-            _draw_applied_index(draw, -1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
-            _draw_applied_index(draw, 1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
+            _draw_applied_index(gdraw, -1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
+            _draw_applied_index(gdraw, 1.6, 158.0, 186.5, 2.4, 3.1, with_lume=False)
             for d_off in (-4.6, 4.6):
                 rad = math.radians(d_off - 90.0)
                 dx, dy = _s(CX + 180.5 * math.cos(rad)), _s(CY + 180.5 * math.sin(rad))
                 dr = _s(2.1)
-                draw.ellipse((dx - dr + _s(0.8), dy - dr + _s(0.8), dx + dr + _s(0.8), dy + dr + _s(0.8)), fill=(0, 0, 0, 140))
-                draw.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=LUME_WHITE)
+                gdraw.ellipse((dx - dr + _s(0.8), dy - dr + _s(0.8), dx + dr + _s(0.8), dy + dr + _s(0.8)), fill=(0, 0, 0, 140))
+                gdraw.ellipse((dx - dr, dy - dr, dx + dr, dy + dr), fill=LUME_WHITE)
         elif h == 6:
-            _draw_applied_index(draw, deg, 179.0, 187.5, 3.0, 3.5, with_lume=False)
+            _draw_applied_index(gdraw, deg, 179.0, 187.5, 3.0, 3.5, with_lume=False)
         elif h in (3, 9):
-            _draw_applied_index(draw, deg, 177.5, 187.5, 2.9, 3.5, with_lume=True)
+            _draw_applied_index(gdraw, deg, 177.5, 187.5, 2.9, 3.5, with_lume=True)
         else:
-            _draw_applied_index(draw, deg, 158.0, 186.5, 2.6, 4.4, with_lume=True)
+            _draw_applied_index(gdraw, deg, 158.0, 186.5, 2.6, 4.4, with_lume=True)
 
-    # 4. Upper-dial horological wordmark
-    f_title = ImageFont.truetype(FONT_BOLD, int(_s(11.5)))
-    f_sub = ImageFont.truetype(FONT_REG, int(_s(8.8)))
-    _draw_centered_text(draw, _s(CX), _s(122), "CHRONOMETER", f_title, SILVER_HI, tracking=_s(2.6))
-    _draw_centered_text(draw, _s(CX), _s(137), "MOONPHASE", f_sub, MICRO_TEXT, tracking=_s(2.8))
+    # 4. Upper-dial horological wordmark (normal dial only)
+    f_title = ImageFont.truetype(FONT_BOLD, int(_s(11.2)))
+    f_sub = ImageFont.truetype(FONT_REG, int(_s(8.4)))
+    _draw_centered_text(tdraw, _s(CX), _s(122), "LUNARMASTER", f_title, SILVER_HI, tracking=_s(2.4))
+    _draw_centered_text(tdraw, _s(CX), _s(137), "SYNODIC 29.5D", f_sub, MICRO_TEXT, tracking=_s(2.2))
 
     # 5A. 9 O'clock Coaxial Subdial markings: Outer 1..31 Pointer Date + Inner 60/20/40 Small Seconds
     r_sec_ring = _s(31.0)
-    draw.ellipse(
+    gdraw.ellipse(
         (_s(SUB_L_CX) - r_sec_ring, _s(SUB_L_CY) - r_sec_ring, _s(SUB_L_CX) + r_sec_ring, _s(SUB_L_CY) + r_sec_ring),
         outline=(64, 68, 78, 255),
         width=max(1, int(_s(0.9))),
@@ -512,20 +516,20 @@ def render_main_bg() -> Image.Image:
         rad = math.radians(deg - 90.0)
         ca, sa = math.cos(rad), math.sin(rad)
         if d_val in labeled_days:
-            _draw_radial_bar(draw, SUB_L_CX, SUB_L_CY, deg, 44.5, 47.6, 1.3, 1.3, SILVER_HI)
+            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 44.5, 47.6, 1.3, 1.3, SILVER_HI)
             tx = _s(SUB_L_CX + 38.2 * ca)
             ty = _s(SUB_L_CY + 38.2 * sa)
             col = CHRONO_RED if d_val == 31 else SILVER_HI
-            _draw_centered_text(draw, tx, ty, str(d_val), f_date_num, col)
+            _draw_centered_text(tdraw, tx, ty, str(d_val), f_date_num, col)
         else:
-            _draw_radial_bar(draw, SUB_L_CX, SUB_L_CY, deg, 44.0, 47.3, 0.85, 0.85, SILVER_LO)
+            _draw_radial_bar(gdraw, SUB_L_CX, SUB_L_CY, deg, 44.0, 47.3, 0.85, 0.85, SILVER_LO)
 
     f_sec_num = ImageFont.truetype(FONT_REG, int(_s(7.2)))
     for k in range(12):
         deg = k * 30.0
         is_major = k in (0, 4, 8)
         _draw_radial_bar(
-            draw, SUB_L_CX, SUB_L_CY, deg,
+            gdraw, SUB_L_CX, SUB_L_CY, deg,
             26.5 if is_major else 28.0, 30.5,
             1.1 if is_major else 0.75, 1.1 if is_major else 0.75,
             SILVER_MID if is_major else SILVER_LO,
@@ -533,7 +537,7 @@ def render_main_bg() -> Image.Image:
     for sec_lbl, deg in (("60", 0.0), ("20", 120.0), ("40", 240.0)):
         rad = math.radians(deg - 90.0)
         _draw_centered_text(
-            draw,
+            tdraw,
             _s(SUB_L_CX + 20.0 * math.cos(rad)),
             _s(SUB_L_CY + 20.0 * math.sin(rad)),
             sec_lbl,
@@ -543,7 +547,7 @@ def render_main_bg() -> Image.Image:
 
     # 5B. 3 O'clock Subdial markings: Analog Power / Battery Gauge (0..100%)
     r_arc = _s(45.5)
-    draw.arc(
+    gdraw.arc(
         (_s(SUB_R_CX) - r_arc, _s(SUB_R_CY) - r_arc, _s(SUB_R_CX) + r_arc, _s(SUB_R_CY) + r_arc),
         start=-90,
         end=-18,
@@ -559,7 +563,7 @@ def render_main_bg() -> Image.Image:
         is_low = 0 < pct <= 20
         col = CHRONO_RED if is_low else (SILVER_HI if is_card else SILVER_LO)
         _draw_radial_bar(
-            draw, SUB_R_CX, SUB_R_CY, deg,
+            gdraw, SUB_R_CX, SUB_R_CY, deg,
             40.5 if is_card else 43.0, 47.3,
             1.5 if is_card else 0.9, 1.5 if is_card else 0.9,
             col,
@@ -568,18 +572,21 @@ def render_main_bg() -> Image.Image:
         rad = math.radians(deg - 90.0)
         r_txt = 31.0 if lbl != "100" else 31.5
         _draw_centered_text(
-            draw,
+            tdraw,
             _s(SUB_R_CX + r_txt * math.cos(rad)),
             _s(SUB_R_CY + r_txt * math.sin(rad)),
             lbl,
             f_pwr_num,
             SILVER_HI,
         )
-    _draw_centered_text(draw, _s(SUB_R_CX), _s(SUB_R_CY + 14.5), "POWER", f_pwr_lbl, MICRO_TEXT, tracking=_s(1.2))
+    _draw_centered_text(tdraw, _s(SUB_R_CX), _s(SUB_R_CY + 14.5), "POWER", f_pwr_lbl, MICRO_TEXT, tracking=_s(1.2))
 
-    # Composite crisp supersampled markings onto the metallic sunburst dial
-    base_img.alpha_composite(overlay.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
-    return base_img
+    dial_notext = base_img.copy()
+    dial_notext.alpha_composite(gfx_overlay.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
+
+    dial_full = dial_notext.copy()
+    dial_full.alpha_composite(txt_overlay.resize((SIZE, SIZE), Image.Resampling.LANCZOS))
+    return dial_full, dial_notext
 
 
 def render_aod_bg(main_bg: Image.Image) -> Image.Image:
@@ -836,8 +843,8 @@ def build_moonphase_project() -> Path:
         shutil.rmtree(assets_dir)
     assets_dir.mkdir(parents=True, exist_ok=True)
 
-    main_bg = render_main_bg()
-    aod_bg = render_aod_bg(main_bg)
+    main_bg, main_bg_notext = render_main_bg()
+    aod_bg = render_aod_bg(main_bg_notext)
     moon_sprites = render_moonphase_sprites()
 
     date_hand, d_px, d_py = render_pointer_date_hand()
